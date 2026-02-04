@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Heart Catcher 💖</title>
+<style>
+body {
+    background-color: #1a0a0a;
+    color: #ffb6c1;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    text-align: center;
+    padding: 30px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#gameArea {
+    position: relative;
+    margin-top: 30px;
+    width: 100%;
+    height: 400px;
+    border: 2px dashed #ff69b4;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 32px;
+    cursor: pointer;
+    user-select: none;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-400px) scale(1.2); opacity: 0; }
+}
+
+#score {
+    font-size: 24px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>💖 Valentine's Heart Catcher 💖</h1>
+<p>Click hearts to fill your love meter!</p>
+<button id="startBtn">Start Game</button>
+<div id="gameArea"></div>
+
+<script>
+const startBtn = document.getElementById('startBtn');
+const gameArea = document.getElementById('gameArea');
+
+let heartsCollected = 0;
+let heartInterval;
+
+startBtn.addEventListener('click', startGame);
+
+function startGame() {
+    heartsCollected = 0;
+    gameArea.innerHTML = '<p id="score">Hearts collected: 0</p>';
+    startBtn.disabled = true;
+
+    heartInterval = setInterval(createHeart, 800); // create a heart every 0.8s
+}
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '💖';
+    heart.style.left = Math.random() * (gameArea.offsetWidth - 30) + 'px';
+    gameArea.appendChild(heart);
+
+    heart.addEventListener('click', () => {
+        heartsCollected++;
+        document.getElementById('score').textContent = `Hearts collected: ${heartsCollected}`;
+        heart.remove();
+
+        if (heartsCollected >= 20) {
+            endGame();
+        }
+    });
+
+    // Remove heart after animation ends
+    setTimeout(() => {
+        if (heart.parentNode) heart.remove();
+    }, 4000);
+}
+
+function endGame() {
+    clearInterval(heartInterval);
+    gameArea.innerHTML = `<h2>🎉 You filled the love meter! Happy Valentine's! 🎉</h2>`;
+    startBtn.disabled = false;
+}
+</script>
+
+</body>
+</html>
